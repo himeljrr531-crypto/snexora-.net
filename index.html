@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNEXORA | Beauty & Daily Deals</title>
+<style>
+:root{--navy:#292b68;--pink:#f6dce5;--rose:#c85b79;--orange:#d94d27;--ink:#34345f;--muted:#85859a;--bg:#fff;--line:#eeeef4}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.ticker{background:var(--navy);color:#fff;text-align:center;padding:10px 12px;font-size:13px;font-weight:700;letter-spacing:.3px}
+header{position:sticky;top:0;background:#fff;z-index:5;box-shadow:0 2px 12px #1717470c}
+.top{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;max-width:1100px;margin:auto}
+.iconbtn{border:0;background:none;color:var(--navy);font-size:25px;cursor:pointer;padding:7px}
+.logo{font-weight:900;font-size:23px;letter-spacing:2px;color:var(--navy)}.logo span{color:var(--rose)}
+.searchwrap{max-width:1050px;margin:0 auto;padding:0 16px 14px;position:relative}
+.searchwrap input{width:100%;border:0;background:#f6f6f9;border-radius:13px;padding:16px 50px 16px 18px;outline:none;color:var(--ink);font-size:15px}
+.searchicon{position:absolute;right:30px;top:11px;font-size:22px}
+.hero{max-width:1100px;margin:12px auto 0;padding:0 14px}
+.banner{min-height:210px;border-radius:18px;background:linear-gradient(110deg,#fbe6eb,#f7d6df 58%,#f4e8e6);display:flex;align-items:center;justify-content:space-between;padding:25px 7%;overflow:hidden}
+.banner h1{font-size:clamp(25px,5vw,44px);line-height:1.15;margin:0 0 10px;color:#176d70}.banner p{margin:0 0 18px;color:#5d6b70}.primary{background:var(--navy);color:#fff;border:0;border-radius:24px;padding:12px 20px;font-weight:700;cursor:pointer}
+.banner-art{font-size:clamp(55px,12vw,105px);filter:drop-shadow(0 8px 8px #8c557033)}
+.categories{max-width:1000px;margin:24px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 15px}
+.cat{border:0;background:white;cursor:pointer;text-align:center;color:var(--ink);font-weight:600}
+.cat .bubble{width:72px;height:72px;margin:0 auto 9px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:32px;border:1px solid #f2d1dc}
+.section{max-width:1100px;margin:26px auto;padding:0 16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section h2{font-size:27px;margin:0;color:var(--navy)}.smalllink{border:0;background:none;color:var(--rose);font-weight:700;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.product{min-width:0;position:relative;cursor:pointer}.photo{height:190px;background:#faf9fb;border-radius:13px;display:grid;place-items:center;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.emoji{font-size:75px}.discount{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;border-radius:18px;padding:6px 10px;font-weight:700;font-size:13px}
+.add{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border:0;border-radius:50%;background:var(--navy);color:white;font-size:22px;cursor:pointer}
+.brand{font-size:12px;color:#999;margin:12px 0 5px;text-transform:uppercase}.pname{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 9px}.price{font-weight:800;color:var(--orange);font-size:17px}.old{color:#999;text-decoration:line-through;font-size:13px;margin-left:6px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+footer{margin-top:35px;background:#f7f6fa;text-align:center;padding:28px 15px 90px;color:#777;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:6;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
+.bottom button{border:0;background:#fff;color:#151515;display:grid;gap:3px;place-items:center;font-size:12px;cursor:pointer}.bottom b{font-size:24px;font-weight:500}.count{background:var(--orange);color:#fff;border-radius:20px;padding:1px 6px;font-size:10px;vertical-align:top}
+.drawerback{position:fixed;inset:0;background:#0007;z-index:10;display:none}.drawer{position:absolute;right:0;top:0;height:100%;width:min(390px,92vw);background:#fff;padding:20px;overflow:auto}.drawerback.show{display:block}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;font-size:27px;cursor:pointer}.cartrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}.cartrow small{color:#888}.qty button{border:1px solid #ddd;background:#fff;border-radius:7px;padding:3px 8px;cursor:pointer}.total{font-weight:800;font-size:19px;margin:20px 0}.checkout{width:100%;border:0;border-radius:12px;background:#229c65;color:#fff;padding:14px;font-weight:700;cursor:pointer}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:25px}.photo{height:220px}.banner{min-height:280px}.categories{gap:25px}.cat .bubble{width:90px;height:90px}}
+</style>
+</head>
+<body>
+<div class="ticker">✨ SNEXORA — BEAUTY & DAILY DEALS • নতুন অফার দেখতে Deals চাপুন ✨</div>
+<header>
+  <div class="top">
+    <button class="iconbtn" onclick="showCategories()" aria-label="মেনু">☰</button>
+    <a class="logo" href="#" onclick="goHome();return false">SNE<span>X</span>ORA</a>
+    <button class="iconbtn" onclick="openTelegram()" aria-label="Telegram">➤</button>
+    <button class="iconbtn" onclick="openCart()" aria-label="কার্ট">🛍</button>
+  </div>
+  <div class="searchwrap"><input id="search" placeholder="কী খুঁজছেন? পণ্যের নাম লিখুন..." oninput="renderProducts()"><span class="searchicon">⌕</span></div>
+</header>
+<main>
+  <section class="hero"><div class="banner">
+    <div><h1>আপনার পছন্দের<br>বিউটি ডিলস এখানে!</h1><p>পছন্দের পণ্য বেছে নিন, অর্ডার দিন Telegram-এ।</p><button class="primary" onclick="showDeals()">আজকের অফার দেখুন</button></div>
+    <div class="banner-art">🛍️💄</div>
+  </div></section>
+  <nav class="categories" id="categories">
+    <button class="cat" onclick="filterCategory('সব')"><span class="bubble">🛍️</span>সব পণ্য</button>
+    <button class="cat" onclick="filterCategory('স্কিনকেয়ার')"><span class="bubble">🧴</span>স্কিনকেয়ার</button>
+    <button class="cat" onclick="filterCategory('মেকআপ')"><span class="bubble">💄</span>মেকআপ</button>
+    <button class="cat" onclick="showDeals()"><span class="bubble">🔥</span>Flash Deals</button>
+  </nav>
+  <section class="section" id="shop">
+    <div class="sectionhead"><h2 id="heading">Hot Deals 🔥</h2><button class="smalllink" onclick="filterCategory('সব')">সব দেখুন</button></div>
+    <div class="products" id="products"></div>
+  </section>
+</main>
+<footer><b class="logo">SNEXORA</b><p>আপনার পছন্দের পণ্য, সহজ অর্ডার।</p><button class="primary" onclick="openTelegram()">Telegram-এ যোগাযোগ করুন</button><p>© 2026 SNEXORA. All rights reserved.</p></footer>
+<nav class="bottom">
+  <button onclick="goHome()"><b>⌂</b>Home</button>
+  <button onclick="showDeals()"><b>ϟ</b>Deals</button>
+  <button onclick="openCart()"><b>🛍 <span class="count" id="cartCount">0</span></b>Cart</button>
+</nav>
+<div class="drawerback" id="drawerback" onclick="backdropClose(event)">
+  <aside class="drawer"><div class="drawerhead"><h2>আপনার কার্ট</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total" id="total"></div><button class="checkout" onclick="checkout()">Telegram-এ অর্ডার পাঠান</button></aside>
+</div>
+<script>
+const TELEGRAM_USERNAME = "Sohanmiah212"; // নিজের Telegram username বদলাতে চাইলে এখানে পরিবর্তন করুন
+const products = [
+ {id:1,brand:"QV",name:"QV Cream 500gm",price:13.900,old:18.530,cat:"স্কিনকেয়ার",emoji:"🧴",off:"-24%"},
+ {id:2,brand:"PAYOT",name:"Payot Deodorant Roll On",price:6.440,old:7.150,cat:"স্কিনকেয়ার",emoji:"🧼",off:"-9%"},
+ {id:3,brand:"COSMO",name:"Cosmo White Deodorant",price:5.850,old:9.750,cat:"স্কিনকেয়ার",emoji:"🧴",off:"-40%"},
+ {id:4,brand:"CETAPHIL",name:"Cetaphil Moisturizing Cream",price:17.600,old:22.000,cat:"স্কিনকেয়ার",emoji:"🫙",off:"-20%"},
+ {id:5,brand:"QV",name:"QV Cream Tube",price:9.900,old:13.000,cat:"স্কিনকেয়ার",emoji:"🧴",off:"-24%"},
+ {id:6,brand:"COSMO",name:"Cosmo Natural Fresh Wash",price:7.500,old:11.300,cat:"স্কিনকেয়ার",emoji:"🧴",off:"-34%"},
+ {id:7,brand:"BEAUTY",name:"Beauty Makeup Set",price:12.500,old:15.000,cat:"মেকআপ",emoji:"💄",off:"-17%"},
+ {id:8,brand:"GLOW",name:"Glow Beauty Serum",price:8.900,old:10.500,cat:"স্কিনকেয়ার",emoji:"✨",off:"-15%"}
+];
+let category="সব",cart=JSON.parse(localStorage.getItem("snexoraCart")||"{}");
+const money=n=>n.toFixed(3)+" KWD";
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=products.filter(p=>(category==="সব"||p.cat===category)&&(`${p.name} ${p.brand} ${p.cat}`).toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`
+ <article class="product" onclick="orderProduct(${p.id})">
+  <div class="photo"><span class="emoji">${p.emoji}</span><span class="discount">${p.off}</span><button class="add" title="কার্টে যোগ করুন" onclick="event.stopPropagation();addToCart(${p.id})">＋</button></div>
+  <div class="brand">${p.brand}</div><p class="pname">${p.name}</p><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span>
+ </article>`).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';
+}
+function filterCategory(c){category=c;document.getElementById("heading").textContent=c==="সব"?"সব পণ্য":c;renderProducts();document.getElementById("shop").scrollIntoView({behavior:"smooth"});}
+function showDeals(){category="সব";document.getElementById("heading").textContent="Flash Deals 🔥";renderProducts();document.getElementById("shop").scrollIntoView({behavior:"smooth"});}
+function showCategories(){document.getElementById("categories").scrollIntoView({behavior:"smooth"});}
+function goHome(){category="সব";document.getElementById("heading").textContent="Hot Deals 🔥";document.getElementById("search").value="";renderProducts();window.scrollTo({top:0,behavior:"smooth"});}
+function openTelegram(message="আসসালামু আলাইকুম, SNEXORA সম্পর্কে জানতে চাই।"){window.open("https://t.me/"+TELEGRAM_USERNAME+"?text="+encodeURIComponent(message),"_blank");}
+function orderProduct(id){const p=products.find(x=>x.id===id);openTelegram(`আসসালামু আলাইকুম, আমি এই পণ্যটি অর্ডার করতে চাই:\n${p.name}\nদাম: ${money(p.price)}\nপণ্যের আইডি: ${p.id}\nআমার সাথে যোগাযোগ করুন।`);}
+function saveCart(){localStorage.setItem("snexoraCart",JSON.stringify(cart));updateCartCount();}
+function addToCart(id){cart[id]=(cart[id]||0)+1;saveCart();alert("পণ্যটি কার্টে যোগ হয়েছে।");}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);}
+function openCart(){renderCart();document.getElementById("drawerback").classList.add("show");}
+function closeCart(){document.getElementById("drawerback").classList.remove("show");}
+function backdropClose(e){if(e.target.id==="drawerback")closeCart();}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];saveCart();renderCart();}
+function renderCart(){
+ const ids=Object.keys(cart);let total=0;
+ document.getElementById("cartItems").innerHTML=ids.length?ids.map(id=>{const p=products.find(x=>x.id==id),qty=cart[id];total+=p.price*qty;return `<div class="cartrow"><div><b>${p.name}</b><br><small>${money(p.price)} × ${qty}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button> ${qty} <button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):"<p>আপনার কার্ট এখন খালি।</p>";
+ document.getElementById("total").textContent="মোট: "+money(total);
+}
+function checkout(){
+ const ids=Object.keys(cart);if(!ids.length){alert("আগে কার্টে পণ্য যোগ করুন।");return;}
+ const lines=ids.map(id=>{const p=products.find(x=>x.id==id);return `${p.name} — ${cart[id]} টি — ${money(p.price*cart[id])}`});
+ const total=ids.reduce((s,id)=>s+products.find(p=>p.id==id).price*cart[id],0);
+ openTelegram("আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:\n"+lines.join("\n")+"\nমোট: "+money(total)+"\nনাম:\nঠিকানা:\nফোন:");
+}
+renderProducts();updateCartCount();
+</script>
+</body>
+</html>
